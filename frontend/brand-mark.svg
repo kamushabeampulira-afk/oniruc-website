@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="ONIRUC tower">
+  <path d="M18 57V27h5V19h18v8h5v30Z" fill="#d4a24e"/>
+  <path d="M32 19h9v8h5v30H32Z" fill="#f0c36d" fill-opacity=".5"/>
+  <path d="M32 19V8" stroke="#d4a24e" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="32" cy="7" r="2.1" fill="#e77b3d"/>
+  <path d="M10 58.5H54" stroke="#d4a24e" stroke-width="2" stroke-linecap="round"/>
+</svg>

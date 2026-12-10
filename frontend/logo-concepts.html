@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ONIRUC — The Glass Tower</title>
+<meta name="description" content="The ONIRUC Construction Limited logo: the approved wordmark on the ground line, with a glass tower that builds floor by floor as you scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e13; --bg2:#0c1015; --panel:#121922; --panel2:#171f2a;
+    --line:rgba(255,255,255,.09); --text:#eef3f8; --muted:#a9b4c2;
+    --gold:#d4a24e; --gold2:#f0c36d; --orange:#e77b3d;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 500px at 82% -10%, rgba(212,162,78,.12), transparent 60%),
+      radial-gradient(700px 500px at 0% 30%, rgba(88,120,160,.07), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:Manrope,system-ui,-apple-system,Segoe UI,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  .wrap{max-width:1140px;margin:0 auto;padding:clamp(28px,5vw,60px) clamp(16px,4vw,28px) 90px}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.6rem;
+    text-transform:uppercase;letter-spacing:.2em;font-size:.68rem;font-weight:800;
+    color:var(--gold2);margin:0 0 1rem;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+  h1{
+    font-family:"Playfair Display",Georgia,serif;font-weight:600;
+    font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.04;letter-spacing:-.01em;
+    margin:0 0 1rem;max-width:20ch;text-wrap:balance;
+  }
+  h1 em{font-style:italic;color:var(--gold2)}
+  .lede{max-width:62ch;color:var(--muted);font-size:1.02rem;margin:0}
+  .lede b{color:var(--text);font-weight:700}
+
+  .legend{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+  .legend span{
+    font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;
+    background:rgba(255,255,255,.025);
+  }
+
+  /* ---------- concept card ---------- */
+  .concept{
+    margin-top:clamp(2rem,4vw,3rem);
+    border:1px solid var(--line);border-radius:22px;
+    background:linear-gradient(180deg,rgba(23,31,42,.72),rgba(12,16,21,.86));
+    padding:clamp(1.2rem,3vw,2rem);
+    scroll-margin-top:2rem;
+  }
+  .concept-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
+  .concept-kicker{display:flex;align-items:center;gap:.8rem;margin-bottom:.55rem}
+  .concept-num{
+    font-family:"Playfair Display",Georgia,serif;font-size:1.55rem;font-weight:600;
+    color:var(--gold2);line-height:1;
+  }
+  .concept-name{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.35rem,2.6vw,1.85rem);font-weight:600;line-height:1.1}
+  .concept-idea{color:var(--muted);max-width:62ch;margin:.35rem 0 0;font-size:.98rem}
+  .concept-idea b{color:var(--text);font-weight:700}
+  .concept-tag{
+    font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold2);border:1px solid rgba(212,162,78,.32);
+    background:rgba(212,162,78,.08);border-radius:999px;padding:.4rem .75rem;white-space:nowrap;
+  }
+
+  /* ---------- scroll-built tower ---------- */
+  .rise-scroll{position:relative;height:200vh;margin-top:1.6rem}
+  .rise-sticky{
+    position:sticky;top:0;height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:1rem;
+  }
+  .rise-stage{
+    position:relative;width:100%;max-width:900px;aspect-ratio:1000/640;
+    border-radius:20px;border:1px solid var(--line);overflow:hidden;isolation:isolate;
+    background:
+      linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px) 0 0/42px 42px,
+      linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px) 0 0/42px 42px,
+      radial-gradient(ellipse at 50% 76%,rgba(212,162,78,.10),transparent 58%),
+      #0b0f14;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.045), 0 40px 80px -40px rgba(0,0,0,.85);
+  }
+  .rise-drawing{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+  .rise-front{fill:url(#glass-front);stroke:none}
+  .rise-side{fill:url(#glass-side);stroke:rgba(202,225,239,.16);stroke-width:.8}
+  .rise-panel{fill:rgba(163,203,228,.10);stroke:rgba(206,229,243,.24);stroke-width:.7}
+  .rise-panel.alt{fill:rgba(163,203,228,.055)}
+  .rise-panel.side-panel{fill:rgba(163,203,228,.075);stroke:rgba(206,229,243,.18)}
+  .rise-lines{fill:none;stroke:rgba(240,214,166,.50);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+  .rise-mast{fill:none;stroke:rgba(240,214,166,.55);stroke-width:2;stroke-linecap:round}
+  .rise-sketch{fill:none;stroke:rgba(238,243,248,.20);stroke-width:.9;stroke-dasharray:3 9;stroke-linecap:round}
+  .rise-ground{fill:none;stroke:rgba(238,243,248,.26);stroke-width:1}
+  .rise-guides{opacity:.55}
+  .rise-guides path{fill:none;stroke:rgba(231,123,61,.40);stroke-width:.9;stroke-dasharray:5 9;stroke-linecap:round}
+  .rise-wordmark{filter:drop-shadow(0 8px 18px rgba(5,8,11,.7))}
+  .rise-wordmark text{font-family:"Playfair Display",Georgia,serif;font-weight:600}
+  .rise-status{
+    position:absolute;left:50%;bottom:clamp(10px,1.6vw,16px);transform:translateX(-50%);
+    z-index:3;margin:0;display:flex;align-items:center;gap:.45rem;
+    color:var(--muted);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    white-space:nowrap;pointer-events:none;
+  }
+  .rise-status::before{
+    content:"";width:5px;height:5px;border-radius:50%;
+    background:var(--gold);box-shadow:0 0 10px rgba(212,162,78,.8);
+  }
+  .rise-note{margin:0;color:var(--muted);font-size:.84rem;text-align:center;max-width:52ch;padding:0 1rem}
+  .rise-note b{color:var(--text);font-weight:700}
+
+  /* ---------- static uses ---------- */
+  .uses{margin-top:clamp(1.8rem,3.4vw,2.6rem)}
+  .uses h2{
+    font-family:"Playfair Display",Georgia,serif;font-weight:600;
+    font-size:clamp(1.15rem,2.3vw,1.5rem);margin:0 0 .25rem;
+  }
+  .uses .sub{color:var(--muted);font-size:.9rem;margin:0}
+  .uses-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin-top:1rem}
+  .use{
+    margin:0;display:flex;flex-direction:column;gap:.9rem;
+    min-height:132px;padding:1rem .85rem;
+    border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.022);
+  }
+  .use-art{flex:1;display:grid;place-items:center;width:100%}
+  .use figcaption{
+    font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);text-align:center;line-height:1.4;
+  }
+  .use figcaption b{display:block;color:var(--text);letter-spacing:.08em}
+
+  .lockup{display:inline-flex;align-items:center;gap:.4rem;color:var(--text)}
+  .lockup .glyph{width:17px;height:21px;color:var(--gold);flex:0 0 auto}
+  .lockup-text{
+    font-family:"Playfair Display",Georgia,serif;font-weight:600;
+    font-size:1rem;letter-spacing:.1em;line-height:1;
+  }
+  .lockup-text .o{position:relative;color:var(--gold)}
+  .lockup-text .o::after{
+    content:"";position:absolute;left:0;right:.06em;bottom:-.16em;height:1.5px;background:var(--gold);
+  }
+  .lockup-text .dot{color:var(--orange)}
+
+  .app-icon{
+    width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(160deg,#f8f5ef,#ece6d9);
+    border:1px solid rgba(12,16,21,.14);
+    box-shadow:0 10px 24px -12px rgba(0,0,0,.55);
+  }
+  .app-icon svg{width:21px;height:23px;color:#0c1015}
+
+  .use-art.mono{background:#0a0e13;border:1px solid var(--line);border-radius:9px;padding:.65rem .8rem}
+  .use-art.mono .lockup{color:#fff}
+  .use-art.mono .glyph,.use-art.mono .o,.use-art.mono .dot{color:#fff}
+  .use-art.mono .o::after{background:#fff}
+
+  .use-art.light{background:#f4f1ea;border-radius:9px;padding:.65rem .8rem}
+  .use-art.light .lockup{color:#0c1015}
+  .use-art.light .glyph,.use-art.light .o,.use-art.light .dot{color:#0c1015}
+  .use-art.light .o::after{background:#0c1015}
+
+  /* ---------- notes ---------- */
+  .notes{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}
+  .note{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;background:rgba(255,255,255,.02)}
+  .note h3{
+    margin:0 0 .35rem;font-size:.62rem;font-weight:800;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--gold2);
+  }
+  .note p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.55}
+  .note p b{color:var(--text);font-weight:700}
+  .note.alert h3{color:#ffb4b4}
+  .note.alert{border-color:rgba(255,123,123,.18);background:rgba(255,123,123,.035)}
+
+  .foot{margin-top:2.2rem;color:#6d7b8c;font-size:.72rem;text-align:center}
+
+  @media (max-width:820px){
+    .uses-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .notes{grid-template-columns:1fr}
+  }
+  @media (max-width:700px){
+    .rise-scroll{height:190vh}
+    .rise-stage{aspect-ratio:1000/700}
+    .rise-status{font-size:.6rem;letter-spacing:.1em}
+    .rise-note{font-size:.8rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rise-scroll{height:auto}
+    .rise-sticky{position:static;height:auto;padding:1rem 0}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <p class="eyebrow">ONIRUC Construction Limited · Logo concept</p>
+    <h1>The Glass <em>Tower</em>.</h1>
+    <p class="lede">
+      The ONIRUC wordmark stands on the ground line while a transparent high-rise assembles
+      behind it, one floor at a time. <b>The name never moves. The building does.</b>
+    </p>
+    <div class="legend">
+      <span>11 floors</span>
+      <span>Gold O · orange full stop</span>
+      <span>One-colour ready</span>
+      <span>Reduced-motion safe</span>
+    </div>
+  </header>
+
+  <article class="concept" id="rise-build">
+    <div class="concept-head">
+      <div>
+        <div class="concept-kicker"><span class="concept-num">01</span><span class="concept-name">The Glass Tower</span></div>
+        <p class="concept-idea">
+          The wordmark is set in Playfair with the gold O, gold rule and orange full stop, standing on the
+          same ground line as the tower. As you scroll, the glass facade locks in floor by floor, a thin gold
+          line marks the build front, and the finished tower holds.
+        </p>
+      </div>
+      <span class="concept-tag">Scroll-built</span>
+    </div>
+
+    <div class="rise-scroll" id="rise-scroll">
+      <div class="rise-sticky">
+        <div class="rise-stage" id="rise-stage" role="img"
+             aria-label="ONIRUC Construction Limited wordmark standing on the ground line in front of a glass tower that rises floor by floor">
+          <svg class="rise-drawing" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <clipPath id="rise-reveal" clipPathUnits="userSpaceOnUse">
+                <rect id="rise-reveal-rect" x="235" y="526" width="500" height="0"/>
+              </clipPath>
+              <linearGradient id="glass-front" x1="0" y1="96" x2="0" y2="526" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#b9d6ea" stop-opacity=".12"/>
+                <stop offset=".55" stop-color="#9fc6df" stop-opacity=".055"/>
+                <stop offset="1" stop-color="#9fc6df" stop-opacity=".02"/>
+              </linearGradient>
+              <linearGradient id="glass-side" x1="610" y1="0" x2="660" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#9fc6df" stop-opacity=".085"/>
+                <stop offset="1" stop-color="#7fa8c4" stop-opacity=".03"/>
+              </linearGradient>
+              <linearGradient id="scan-fade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#f0c36d" stop-opacity="0"/>
+                <stop offset=".16" stop-color="#f0c36d" stop-opacity=".95"/>
+                <stop offset=".84" stop-color="#f0c36d" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#f0c36d" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="base-glow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#d4a24e" stop-opacity=".20"/>
+                <stop offset="1" stop-color="#d4a24e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <ellipse cx="505" cy="532" rx="235" ry="18" fill="url(#base-glow)"/>
+
+            <g class="rise-guides" aria-hidden="true">
+              <path d="M358 532V134H399L419 89H561L581 134H622V532M672 160V532M490 532V32"/>
+              <path d="M330 420H690M330 300H690"/>
+            </g>
+
+            <g clip-path="url(#rise-reveal)">
+              <path class="rise-front" d="M370 526V140H405L425 96H555L575 140H610V526Z"/>
+              <path class="rise-side" d="M610 140L660 166V526H610Z"/>
+              <g id="rise-panels"></g>
+              <path class="rise-lines" d="M410 140V526M450 140V526M490 140V526M530 140V526M570 140V526M370 175.09H610M370 210.18H610M370 245.27H610M370 280.36H610M370 315.45H610M370 350.55H610M370 385.64H610M370 420.73H610M370 455.82H610M370 490.91H610M610 175.09L660 201.09M610 210.18L660 236.18M610 245.27L660 271.27M610 280.36L660 306.36M610 315.45L660 341.45M610 350.55L660 376.55M610 385.64L660 411.64M610 420.73L660 446.73M610 455.82L660 481.82M610 490.91L660 516.91M405 140L425 96H555L575 140"/>
+              <path class="rise-mast" d="M490 96V40"/>
+              <path class="rise-sketch" d="M364 532V134H400L420 90H560L580 134H616V532M666 160V532M490 532V34"/>
+            </g>
+
+            <line id="rise-scan" x1="300" y1="526" x2="720" y2="526"
+                  stroke="url(#scan-fade)" stroke-width="2" stroke-linecap="round" opacity="0"/>
+
+            <path class="rise-ground" d="M150 526H370M660 526H850"/>
+
+            <g class="rise-wordmark" transform="translate(210 382.5) scale(1.38)">
+              <text x="0" y="104" font-size="86" letter-spacing="8" fill="#eef3f8"><tspan fill="#d4a24e">O</tspan>NIRUC<tspan fill="#e77b3d">.</tspan></text>
+              <rect x="3" y="120" width="60" height="2.2" fill="#d4a24e"/>
+              <text x="70" y="132" font-family="Manrope, sans-serif" font-weight="700" font-size="14" letter-spacing="7" fill="#8b9bb0">CONSTRUCTION LIMITED</text>
+            </g>
+          </svg>
+
+          <p class="rise-status" id="rise-status" aria-hidden="true">Scroll to build</p>
+        </div>
+
+        <p class="rise-note">Scroll to raise the tower <b>floor by floor</b>. One pass — it holds when complete, no looping.</p>
+      </div>
+    </div>
+
+    <section class="uses" aria-labelledby="uses-title">
+      <h2 id="uses-title">Built to survive where a logo has to live</h2>
+      <p class="sub">Same geometry, no animation — header, app icon, one colour, print.</p>
+
+      <div class="uses-grid">
+        <figure class="use">
+          <div class="use-art">
+            <span class="lockup">
+              <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M20 56V24h6V16h12v8h6v32Z" fill="currentColor"/>
+                <path d="M32 16V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="lockup-text"><span class="o">O</span>NIRUC<span class="dot">.</span></span>
+            </span>
+          </div>
+          <figcaption><b>Header</b>Mark + wordmark</figcaption>
+        </figure>
+
+        <figure class="use">
+          <div class="use-art">
+            <span class="app-icon">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M18 57V27h5V19h18v8h5v30Z" fill="currentColor"/>
+                <path d="M32 19h9v8h5v30H32Z" fill="#b8842f"/>
+                <path d="M32 19V8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="32" cy="7" r="2.1" fill="#e77b3d"/>
+                <path d="M10 58.5H54" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </div>
+          <figcaption><b>App icon</b>32 px</figcaption>
+        </figure>
+
+        <figure class="use">
+          <div class="use-art mono">
+            <span class="lockup">
+              <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M20 56V24h6V16h12v8h6v32Z" fill="currentColor"/>
+                <path d="M32 16V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="lockup-text"><span class="o">O</span>NIRUC<span class="dot">.</span></span>
+            </span>
+          </div>
+          <figcaption><b>One colour</b>White on dark</figcaption>
+        </figure>
+
+        <figure class="use">
+          <div class="use-art light">
+            <span class="lockup">
+              <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M20 56V24h6V16h12v8h6v32Z" fill="currentColor"/>
+                <path d="M32 16V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="lockup-text"><span class="o">O</span>NIRUC<span class="dot">.</span></span>
+            </span>
+          </div>
+          <figcaption><b>Print</b>Black on paper</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="notes">
+      <div class="note">
+        <h3>Why this works</h3>
+        <p>It is the only idea here that is literally about <b>building</b>, and it is made from the one asset you already own: the wordmark. The tower gives the name height; the ground line ties the two together.</p>
+      </div>
+      <div class="note alert">
+        <h3>What to watch</h3>
+        <p>The tower is the <b>signature</b>, not the logo. The wordmark must still work alone on invoices and signage, and the icon must always be the simplified silhouette — never the fine line drawing at small sizes.</p>
+      </div>
+    </div>
+  </article>
+
+  <p class="foot">ONIRUC Construction Limited · The Glass Tower · concept board</p>
+</main>
+
+<script>
+(() => {
+  const section = document.getElementById('rise-scroll');
+  if (!section) return;
+
+  const sticky  = section.querySelector('.rise-sticky');
+  const clipRect = document.getElementById('rise-reveal-rect');
+  const panelLayer = document.getElementById('rise-panels');
+  const scan = document.getElementById('rise-scan');
+  const status = document.getElementById('rise-status');
+  const guides = section.querySelector('.rise-guides');
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const BASE = 526;        // ground line
+  const TOP = 30;          // top of the build
+  const FLOORS = 11;
+  const FLOOR_H = (BASE - 140) / FLOORS;
+
+  const START_ASSEMBLED = location.hash === '#rise-build';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = v => v * v * (3 - 2 * v);
+  const floorOf = row => FLOORS - 1 - row;
+
+  const panels = [];
+  let queued = false;
+  let travel = 1;
+
+  function add(tag, attrs) {
+    const el = document.createElementNS(NS, tag);
+    for (const key in attrs) el.setAttribute(key, attrs[key]);
+    panelLayer.appendChild(el);
+    return el;
+  }
+
+  // Front facade: 6 bays x 11 floors
+  for (let row = 0; row < FLOORS; row += 1) {
+    for (let col = 0; col < 6; col += 1) {
+      const el = add('rect', {
+        x: 374 + col * 40,
+        y: (144.5 + row * FLOOR_H).toFixed(2),
+        width: 32,
+        height: 26,
+        class: (row + col) % 3 === 0 ? 'rise-panel alt' : 'rise-panel'
+      });
+      panels.push({ el, floor: floorOf(row) });
+    }
+  }
+
+  // Right-hand glass face: 2 bays x 10 floors, following the slope
+  for (let row = 0; row < 10; row += 1) {
+    for (let col = 0; col < 2; col += 1) {
+      const x = 614 + col * 20;
+      const y = 140 + (x - 610) * 0.52 + row * FLOOR_H;
+      const el = add('polygon', {
+        points: `${x},${y.toFixed(2)} ${x + 18},${(y + 9.36).toFixed(2)} ${x + 18},${(y + 36.36).toFixed(2)} ${x},${(y + 27).toFixed(2)}`,
+        class: 'rise-panel side-panel'
+      });
+      panels.push({ el, floor: floorOf(row) });
+    }
+  }
+
+  // Roof block: 3 bays
+  for (let col = 0; col < 3; col += 1) {
+    const el = add('rect', {
+      x: 430 + col * 42, y: 102, width: 36, height: 30,
+      class: 'rise-panel alt'
+    });
+    panels.push({ el, floor: FLOORS });
+  }
+
+  function render(build) {
+    const height = (BASE - TOP) * build;
+    const edge = BASE - height;
+
+    clipRect.setAttribute('y', edge.toFixed(2));
+    clipRect.setAttribute('height', height.toFixed(2));
+
+    guides.style.opacity = (0.55 - 0.42 * build).toFixed(3);
+
+    scan.setAttribute('y1', edge.toFixed(2));
+    scan.setAttribute('y2', edge.toFixed(2));
+    scan.setAttribute('opacity', (Math.sin(Math.PI * build) * 0.9).toFixed(3));
+
+    const front = build * (FLOORS + 1);
+    for (let i = 0; i < panels.length; i += 1) {
+      panels[i].el.style.opacity = clamp(front - panels[i].floor, 0, 1).toFixed(2);
+    }
+
+    if (build >= 0.995) {
+      status.textContent = 'Tower assembled';
+    } else if (build <= 0.005) {
+      status.textContent = 'Scroll to build';
+    } else {
+      status.textContent = `Rising · floor ${Math.min(FLOORS, Math.ceil(build * FLOORS))} of ${FLOORS}`;
+    }
+  }
+
+  function measure() {
+    travel = Math.max(1, section.offsetHeight - sticky.offsetHeight);
+  }
+
+  function update() {
+    queued = false;
+    if (REDUCE) return;
+
+    const rect = section.getBoundingClientRect();
+    if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
+
+    let progress = -rect.top / travel;
+    if (START_ASSEMBLED) progress += 1;   // a shared #rise-build link opens assembled
+    progress = clamp(progress, 0, 1);
+
+    const build = ease(clamp(progress / 0.62, 0, 1));
+    render(build);
+  }
+
+  function request() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+    // Safety net: some embedded browsers throttle rAF in background tabs.
+    setTimeout(() => { if (queued) update(); }, 120);
+  }
+
+  measure();
+
+  // A shared #rise-build link should land on the finished tower, not on an empty site.
+  // Web fonts move the section down after the browser's first anchor jump, so re-anchor.
+  if (START_ASSEMBLED) {
+    const anchor = document.getElementById('rise-scroll');
+    const settle = () => {
+      if (Math.abs(anchor.getBoundingClientRect().top) < 4) return;
+      anchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    settle();
+    window.addEventListener('load', settle);
+    setTimeout(settle, 700);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle).catch(() => {});
+  }
+
+  if (REDUCE) {
+    render(1);
+  } else {
+    // Direct link: show the finished tower immediately, then hand over to scroll.
+    render(START_ASSEMBLED ? 1 : 0);
+
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', () => { measure(); request(); });
+    window.addEventListener('load', () => { measure(); request(); });
+    update();
+  }
+})();
+</script>
+</body>
+</html>

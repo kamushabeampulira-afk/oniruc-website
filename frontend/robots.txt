@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oniruc-website.onrender.com/sitemap.xml

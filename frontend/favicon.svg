@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ONIRUC">
+  <rect width="64" height="64" rx="14" fill="#f4f1ea"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#d4a24e" stroke-opacity=".65" stroke-width="1.5"/>
+  <g transform="translate(32 32.75) scale(.78) translate(-32 -32.75)">
+    <path d="M18 57V27h5V19h18v8h5v30Z" fill="#0c1015"/>
+    <path d="M32 19h9v8h5v30H32Z" fill="#b8842f"/>
+    <path d="M32 19V8" stroke="#0c1015" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="32" cy="7" r="2.1" fill="#e77b3d"/>
+    <path d="M10 58.5H54" stroke="#0c1015" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
